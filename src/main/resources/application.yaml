@@ -1,0 +1,32 @@
+springdoc:
+  api-docs:
+    service:
+      title: Rewards Program APIs Service
+      description: Documentation of Rewards Program APIs Service
+
+
+# http://localhost:8080/rewardsservice/swagger-ui/index.html
+server:
+  servlet:
+    context-path: /rewardsservice
+
+##database configuration
+#  datasource:
+#    url: jdbc:mysql://127.0.0.1:3306/transaction
+#    username: root
+#    password: rootroot
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#
+#
+#    
+##hibernate configuration
+##db table will be creatd automatically
+#jpa:
+#  hibernate:
+#    ddl-auto: update
+##triggered sql query will be shown
+#    show-sql: true
+##ctrl + shift + T and type MYSQL and select dialect like 57 and get the package_name.class_name
+#    properties:
+#      hibernate:
+#        dialect: org.hibernate.dialect.MySQL8Dialect

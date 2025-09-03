@@ -1,0 +1,56 @@
+# --- Java / Maven ---
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.buildnumber
+
+# Keep Maven Wrapper in VCS
+!.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+mvnw.cmd
+mvnw
+# (do NOT ignore the lines above; they are checked in)
+
+# --- Logs / reports ---
+*.log
+logs/
+hs_err_pid*
+.surefire-*
+.failsafe-*
+/surefire-reports/
+/failsafe-reports/
+/site/
+
+# Code coverage
+.jacoco/
+jacoco.exec
+
+# --- IDEs ---
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+# Eclipse / STS
+.project
+.classpath
+.settings/
+.apt_generated/
+.springBeans
+.sts4-cache
+# VS Code
+.vscode/
+*.sw?
+
+# --- OS-specific ---
+.DS_Store
+Thumbs.db
+
+# --- Environment / local config ---
+.env
+*.local
