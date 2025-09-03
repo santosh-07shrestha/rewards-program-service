@@ -28,7 +28,7 @@ class RewardsServiceImplTest {
 	private PurchaseTransactionsService mockPurchaseTransactionsService;
 
 	@InjectMocks
-	private RewardsServiceImpl rewardsService;
+	private RewardsServiceImpl rewardsServiceImpl;
 
 	@BeforeEach
 	void setUp() {
@@ -52,7 +52,7 @@ class RewardsServiceImplTest {
 				tx(2, "cust101", "2025-08-02", 90.0, 40.0));
 		when(mockPurchaseTransactionsService.getTransactionByCustomerId(anyString())).thenReturn(customerTx);
 
-		RewardsSummary s = rewardsService.getRewardsByCustomerId("cust101");
+		RewardsSummary s = rewardsServiceImpl.getRewardsByCustomerId("cust101");
 
 		assertThat(s.getCustomerId(), is("cust101"));
 		assertThat(s.getTotalPoints(), is(130));
@@ -68,7 +68,7 @@ class RewardsServiceImplTest {
 				tx(2, "A", "2025-07-15", 90.0, 40.0), tx(3, "B", "2025-08-01", 130.0, 110.0));
 		when(mockPurchaseTransactionsService.fetchAllTransactions()).thenReturn(all);
 
-		List<RewardsSummary> summaries = rewardsService.getAllRewards();
+		List<RewardsSummary> summaries = rewardsServiceImpl.getAllRewards();
 
 		assertThat(summaries, hasSize(2));
 		RewardsSummary sa = summaries.stream().filter(x -> "A".equals(x.getCustomerId())).findFirst().orElseThrow();
@@ -94,14 +94,14 @@ class RewardsServiceImplTest {
 				});
 		when(mockPurchaseTransactionsService.getTransactionByCustomerId("custN")).thenReturn(txs);
 
-		RewardsSummary s = rewardsService.getRewardsByCustomerId("custN");
+		RewardsSummary s = rewardsServiceImpl.getRewardsByCustomerId("custN");
 		assertThat(s.getTotalPoints(), is(130));
 	}
 
 	@Test
 	void allRewards_empty() {
 		when(mockPurchaseTransactionsService.fetchAllTransactions()).thenReturn(List.of());
-		List<RewardsSummary> out = rewardsService.getAllRewards();
+		List<RewardsSummary> out = rewardsServiceImpl.getAllRewards();
 		assertThat(out, hasSize(0));
 	}
 
